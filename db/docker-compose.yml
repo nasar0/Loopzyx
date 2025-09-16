@@ -1,0 +1,13 @@
+services:
+  db:
+    container_name: loopzyx_db_container
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: tu_password_segura
+      POSTGRES_DB: loopzyx_db
+    volumes:
+      - ./loopzyx.sql:/docker-entrypoint-initdb.d/loopzyx.sql:ro
+    ports:
+      - "5432:5432"

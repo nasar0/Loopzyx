@@ -1,0 +1,34 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: loopzyx_backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/usr/src/app
+    command: ["node", "src/app.js"]
+    networks:
+      - loopzyx_network
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: loopzyx_frontend
+    ports:
+      - "5173:5173"
+    env_file:
+      - ./frontend/.env
+    volumes:
+      - ./frontend:/usr/src/app
+    command: ["npm", "run", "dev", "--", "--host"]
+    networks:
+      - loopzyx_network
+
+networks:
+  loopzyx_network:
+    driver: bridge
